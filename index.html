@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ShopProfit PK</title>
+<style>
+body {font-family:Arial;text-align:center;background:#eaf5ee;padding:30px}
+.card {background:white;padding:25px;border-radius:15px;max-width:400px;margin:auto}
+input {padding:12px;margin:8px;width:85%}
+button {padding:14px;background:green;color:white;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💰 ShopProfit PK</h1>
+<p>Calculate your shop profit</p>
+<input id="buy" type="number" placeholder="Buying price">
+<input id="sell" type="number" placeholder="Selling price">
+<input id="qty" type="number" placeholder="Quantity">
+<br><button onclick="calc()">Calculate Profit</button>
+<h2 id="result"></h2>
+</div>
+<script>
+function calc(){
+let b=Number(document.getElementById('buy').value);
+let s=Number(document.getElementById('sell').value);
+let q=Number(document.getElementById('qty').value);
+if(b<=0 || s<0 || q<=0){
+document.getElementById('result').innerText="Enter valid numbers!";
+return;
+}
+document.getElementById('result').innerText=
+"Your Total Profit: Rs. "+((s-b)*q);
+}
+</script>
+</body>
+</html>
