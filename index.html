@@ -1,35 +1,75 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>ShopProfit PK</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toolify Hub - Free Online Tools</title>
 <style>
-body {font-family:Arial;text-align:center;background:#eaf5ee;padding:30px}
-.card {background:white;padding:25px;border-radius:15px;max-width:400px;margin:auto}
-input {padding:12px;margin:8px;width:85%}
-button {padding:14px;background:green;color:white;border:0;border-radius:8px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f7ff;color:#18213b}
+header{background:#172554;color:white;padding:35px 20px;text-align:center}
+header h1{font-size:38px;margin:0 0 10px}
+header p{color:#cbd5e1}
+.container{max-width:1000px;margin:30px auto;padding:15px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tool{background:white;padding:24px;border-radius:16px;box-shadow:0 4px 15px #0001}
+.tool h2{font-size:20px}
+.tool p{color:#64748b}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+button{background:#4f46e5;color:white;border:0;padding:12px 17px;border-radius:9px;cursor:pointer}
+.result{font-weight:bold;overflow-wrap:anywhere;margin-top:12px}
+footer{text-align:center;padding:30px;color:#64748b}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>💰 ShopProfit PK</h1>
-<p>Calculate your shop profit</p>
-<input id="buy" type="number" placeholder="Buying price">
-<input id="sell" type="number" placeholder="Selling price">
-<input id="qty" type="number" placeholder="Quantity">
-<br><button onclick="calc()">Calculate Profit</button>
-<h2 id="result"></h2>
+<header>
+<h1>⚡ Toolify Hub</h1>
+<p>Free Online Tools For Everyone</p>
+</header>
+<div class="container">
+<h2>Explore Our Free Tools</h2>
+<div class="tools">
+<div class="tool">
+<h2>📝 Word Counter</h2>
+<p>Count words and characters instantly.</p>
+<textarea id="words" placeholder="Type your text..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
 </div>
+<div class="tool">
+<h2>🔐 Password Generator</h2>
+<p>Create a random password.</p>
+<button onclick="password()">Generate Password</button>
+<div class="result" id="passResult"></div>
+</div>
+<div class="tool">
+<h2>🔗 Text Formatter</h2>
+<p>Convert text to uppercase.</p>
+<textarea id="formatText" placeholder="Enter your text..."></textarea>
+<button onclick="format()">Convert</button>
+<div class="result" id="formatResult"></div>
+</div>
+</div>
+</div>
+<footer>© 2026 Toolify Hub | Free Online Tools</footer>
 <script>
-function calc(){
-let b=Number(document.getElementById('buy').value);
-let s=Number(document.getElementById('sell').value);
-let q=Number(document.getElementById('qty').value);
-if(b<=0 || s<0 || q<=0){
-document.getElementById('result').innerText="Enter valid numbers!";
-return;
+function countWords(){
+let t=document.getElementById("words").value;
+let count=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById("wordResult").innerText=
+"Words: "+count+" | Characters: "+t.length;
 }
-document.getElementById('result').innerText=
-"Your Total Profit: Rs. "+((s-b)*q);
+function password(){
+let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+let result="";
+let random=new Uint32Array(16);
+crypto.getRandomValues(random);
+for(let n of random) result+=chars[n%chars.length];
+document.getElementById("passResult").innerText=result;
+}
+function format(){
+let t=document.getElementById("formatText").value;
+document.getElementById("formatResult").innerText=t.toUpperCase();
 }
 </script>
 </body>
