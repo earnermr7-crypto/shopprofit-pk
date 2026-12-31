@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,25 +7,25 @@
 <title>Toolify Hub - Free Online Tools</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6ff;color:#172554}
-header{background:#172554;color:white;text-align:center;padding:35px 15px}
-header h1{font-size:34px;margin:0 0 10px}
-header p{margin:0;color:#cbd5e1}
-.container{max-width:1000px;margin:30px auto;padding:15px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 16px #00000012}
-.card h2{font-size:20px;margin-top:0}
-input,textarea,button{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7ff;color:#172554}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:white;text-align:center;padding:45px 15px}
+header h1{font-size:38px;margin:0 0 12px}
+header p{color:#dbeafe}
+.container{max-width:1100px;margin:30px auto;padding:15px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 20px #00000012}
+.card h2{margin-top:0;font-size:21px}
+input,textarea,button{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
 button{background:#2563eb;color:white;border:0;cursor:pointer;font-weight:bold}
 button:hover{background:#1d4ed8}
-.result{background:#eff6ff;padding:12px;border-radius:8px;overflow-wrap:anywhere}
-footer{text-align:center;padding:25px;color:#64748b}
+.result{background:#eff6ff;padding:12px;border-radius:9px;overflow-wrap:anywhere;min-height:40px;margin-top:10px}
+footer{text-align:center;padding:30px;color:#64748b}
 </style>
 </head>
 <body>
 
 <header>
-<h1>Toolify Hub</h1>
+<h1>🚀 Toolify Hub</h1>
 <p>Free Online Tools for Everyone</p>
 </header>
 
@@ -48,8 +49,9 @@ footer{text-align:center;padding:25px;color:#64748b}
 <div class="card">
 <h2>📝 Text Formatter</h2>
 <textarea id="formatText" rows="3" placeholder="Enter text"></textarea>
-<button onclick="formatUpper()">UPPERCASE</button>
-<button onclick="formatLower()">lowercase</button>
+<button onclick="formatText('upper')">UPPERCASE</button>
+<button onclick="formatText('lower')">lowercase</button>
+<button onclick="formatText('title')">Title Case</button>
 <div class="result" id="formatResult">Formatted text appears here</div>
 </div>
 
@@ -57,7 +59,7 @@ footer{text-align:center;padding:25px;color:#64748b}
 <h2>📱 QR Code Generator</h2>
 <input id="qrText" placeholder="Enter text or website URL">
 <button onclick="makeQR()">Generate QR Code</button>
-<div id="qrResult" class="result">Your QR code appears here</div>
+<div class="result" id="qrResult">Your QR code appears here</div>
 </div>
 
 <div class="card">
@@ -89,6 +91,7 @@ let t=document.getElementById('words').value;
 let w=t.trim()?t.trim().split(/\s+/).length:0;
 document.getElementById('wordResult').textContent='Words: '+w+' | Characters: '+t.length;
 }
+
 function generatePassword(){
 let n=Math.max(6,Math.min(64,Number(document.getElementById('passLength').value)||12));
 let chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*';
@@ -97,32 +100,38 @@ crypto.getRandomValues(arr);
 let p=Array.from(arr,x=>chars[x%chars.length]).join('');
 document.getElementById('passwordResult').textContent=p;
 }
-function formatUpper(){
-document.getElementById('formatResult').textContent=document.getElementById('formatText').value.toUpperCase();
+
+function formatText(type){
+let t=document.getElementById('formatText').value;
+if(type==='upper')t=t.toUpperCase();
+if(type==='lower')t=t.toLowerCase();
+if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+document.getElementById('formatResult').textContent=t;
 }
-function formatLower(){
-document.getElementById('formatResult').textContent=document.getElementById('formatText').value.toLowerCase();
-}
+
 function makeQR(){
 let t=document.getElementById('qrText').value.trim();
-if(!t){alert('Please enter some text or a URL');return;}
-let url='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(t);
-document.getElementById('qrResult').innerHTML='<img alt="QR Code" width="200" height="200" src="'+url+'"><br><a href="'+url+'" target="_blank" rel="noopener">Open QR Code</a>';
+if(!t){alert('Please enter text or a URL');return;}
+let url='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(t);
+document.getElementById('qrResult').innerHTML='<img alt="QR Code" width="220" height="220" src="'+url+'"><p><a target="_blank" rel="noopener" href="'+url+'">Open QR Code</a></p>';
 }
+
 function calculateAge(){
 let value=document.getElementById('birthDate').value;
-if(!value){alert('Please select your birth date');return;}
+if(!value){alert('Select your birth date');return;}
 let b=new Date(value+'T00:00:00');
 let today=new Date();
-if(b>today){alert('Birth date cannot be in the future');return;}
+if(b>today){alert('Date cannot be in the future');return;}
 let age=today.getFullYear()-b.getFullYear();
 if(today.getMonth()<b.getMonth()||(today.getMonth()===b.getMonth()&&today.getDate()<b.getDate()))age--;
 document.getElementById('ageResult').textContent='Your age is '+age+' years';
 }
+
 function calculate(op){
-let a=Number(document.getElementById('num1').value);
-let b=Number(document.getElementById('num2').value);
-if(document.getElementById('num1').value===''||document.getElementById('num2').value===''){alert('Enter both numbers');return;}
+let a=document.getElementById('num1').value;
+let b=document.getElementById('num2').value;
+if(a===''||b===''){alert('Enter both numbers');return;}
+a=Number(a);b=Number(b);
 if(op==='/'&&b===0){alert('Cannot divide by zero');return;}
 let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
 document.getElementById('calcResult').textContent='Result: '+r;
